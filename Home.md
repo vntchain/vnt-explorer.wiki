@@ -813,7 +813,7 @@ GET /v1/nodes/
 
 ## 三、模块设计
 
-
+![设计图](https://github.com/vntchain/vnt-explorer/blob/master/doc/design.png)
 
 
 ### 1. 数据库ORM模块
