@@ -923,7 +923,7 @@ GET /v1/nodes/
 
 苑振霞：Accounts，TokenBalances， Networks
 
-闫凤喜：数据库表dbsync功能：根据结构体，自动生成对应的表格；结构体关联查询功能。
+闫凤喜：基础环境搭建
 
 
 
@@ -934,6 +934,8 @@ GET /v1/nodes/
 苑振霞：Accounts，TokenBalances
 
 闫凤喜：Nodes, Networks
+
+闫凤喜：数据库表dbsync功能：根据结构体，自动生成对应的表格；结构体关联查询功能。
 
 
 
