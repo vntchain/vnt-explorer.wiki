@@ -619,7 +619,6 @@ GET /v1/accounts/count
     "err": null,
     "data": 1000000
 }
-
 ```
 
 ------
@@ -810,10 +809,8 @@ GET /v1/nodes/
 ------
 
 
-
-## 三、模块设计
-
 ![设计图](https://github.com/vntchain/vnt-explorer/blob/master/doc/design.png)
+
 
 
 ### 1. 数据库ORM模块
@@ -841,3 +838,117 @@ GET /v1/nodes/
 ### 3. 接口模块API
 
 实现[二、接口设计](#二-接口设计)中的接口
+
+
+
+
+
+## 四、任务表
+
+### 1. 数据库ORM模块
+
+#### 结构体：
+
+- Block
+- Transaction
+- Account
+- TokenBalance
+- Node
+- Network
+
+#### 数据库接口
+
+##### 网络相关
+
+- Network.List() 获取所有的网络，读取配置文件，或者内存中的数据
+- Network.Get(netnumber) 根据网络号获取某个网络的详情
+
+##### 区块相关
+
+- Block.Insert(block) 插入区块数据
+- Block.List()获取区块列表，需支持分页，支持动态的字段，支持外键关联查询，支持以number字段进行排序
+- Block.Count() 获取区块总数
+- Block.Get(hash_or_number) 获取区块详情，支持动态字段，支持外键关联查询
+
+##### 交易相关
+
+- Transaction.Insert(tx)插入交易数据
+- Transaction.List(block, account, istoken) 获取交易列表，支持分布，支持通过区块、账户、是否是token等字段的过滤，支持动态字段，支持外键关联查询
+- Transaction.Count() 交易总数
+- Transaction.Get(txHash) 获取交易详情，支持动态字段，支持外键关联查询
+
+##### 账户相关
+
+- Account.Insert(account) 插入账户
+
+- Account.List()获取账户列表，支持分页，支持通过istoken，isContract等字段进行过滤，支持通过balance字段进行排序，支持动态字段获取
+- Account.Get(address) 获取账户详情，支持动态字段，支持外键关联查询
+- Account.Count() 获取账户总数
+
+##### 代币相关
+
+- TokenBalance.GetHolders(tokenAddress) 获取代币的持有人列表
+
+##### 超级节点相关
+
+- Node.List() 获取超级节点列表，支持以votes字段进行排序
+
+
+
+### 2. 数据同步模块
+
+
+
+### 3. 接口模块
+
+#### 网络相关
+
+#### 区块相关
+
+#### 交易相关
+
+#### 账户相关
+
+#### 代币相关
+
+#### 超级节点相关
+
+
+
+## 五、时间安排
+
+#### 2月25	数据库结构体定义
+
+杨红星：Blocks，Transactions， Nodes
+
+苑振霞：Accounts，TokenBalances， Networks
+
+闫凤喜：数据库表dbsync功能：根据结构体，自动生成对应的表格；结构体关联查询功能。
+
+
+
+#### 2月26号-2月27号	数据库接口开发
+
+杨红星：Blocks，Transactions
+
+苑振霞：Accounts，TokenBalances
+
+闫凤喜：Nodes, Networks
+
+
+
+#### 2月28-3月6号	数据同步模块
+
+闫凤喜
+
+
+
+#### 2月28-3月6号	http接口开发
+
+杨红星：区块、交易、网络相关
+
+苑振霞：账户，代币、超级节点相关
+
+
+
+#### 3月6号-3月10号	联调
