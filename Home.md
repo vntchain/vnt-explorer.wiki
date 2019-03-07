@@ -5,9 +5,7 @@
 轻客户端在功能上，分为三个：
 
 1. 区块链基础浏览
-
 2. 开发者指南
-
 3. 钱包
 
 
@@ -131,7 +129,6 @@
 ### 前置说明
 
 - 接口采用rest技术。
-
 - 返回结果为json格式，结构包含三个字段：
   - ok：表示结果是否正常，1正常，0异常
   - error：如果ok=0，就需要error字段，error字段包含：
@@ -180,7 +177,7 @@
 
 **接口**
 
-GET /v1/networks/:number/stats
+GET /v1/stats
 
 **参数**
 
@@ -222,7 +219,7 @@ GET /v1/blocks
 - url参数：无
 - query参数
   - offset: 分页起码位置
-  - page：分布大小
+  - limit：分页大小
   - order：基于区块号的排序顺序，取值为desc或asc，默认为desc
   - fields：获取的字段列表，如区块链概览页中的区块列表需要字段为"number,txCount,blockReward,producer,timestamp"。对于字段中的外键，比方说producer，需在后台做关联查询。
 - body参数：无
@@ -232,38 +229,52 @@ GET /v1/blocks
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": [{
-		"number": 7047657,
-        "timestamp": 1550811455144,
-        "txCount": 2000,
-        "hash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "parentHash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "producer": {
-            "address": "0x22a305607F87f4a3Aab613c4f6b84b9BAa3E9Dc4",
-            "vname": "F2Pool_2"
+    "err": "",
+    "data": [        {
+            "Number": 200,
+            "TimeStamp": 1551855247,
+            "TxCount": 0,
+            "Hash": "0x824be30f53497efbb1bb6baead1c61dca91d2a9696165e6293361ea7d8edce30",
+            "ParentHash": "0xc405b9af803ac258d38a5d73e3e7f2dd9afcca94d5dd10838f1043ab7f3ce8c2",
+            "Producer": "0xbf66d398226f200467cd27b14e85b25a8c232384",
+            "Size": "975",
+            "GasUsed": 0,
+            "GasLimit": 4712388,
+            "BlockReward": "6.000000 VNT (6.000000 + 0.000000)",
+            "ExtraData": "0x000000005c7f6d01",
+            "Tps": 0,
+            "Witnesses": null
         },
-        "size": 232323,
-        "gasUsed": 233000,
-        "gasLimit": 900000,
-        "blockReward": 2000000000000,
-        "extradata": "0x6e616e6f706f6f6c2e6f7267"
-    }, {
-		"number": 7047656,
-        "timestamp": 1550811454144,
-        "txCount": 2000,
-        "hash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "parentHash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "producer": {
-            "address": "0x22a305607F87f4a3Aab613c4f6b84b9BAa3E9Dc4",
-            "vname": "F2Pool_2"
+        {
+            "Number": 199,
+            "TimeStamp": 1551855245,
+            "TxCount": 0,
+            "Hash": "0xc405b9af803ac258d38a5d73e3e7f2dd9afcca94d5dd10838f1043ab7f3ce8c2",
+            "ParentHash": "0x50aa16994e95b015f7221e89055232e7d461ea5187a4b6212c78c448413bbaa7",
+            "Producer": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+            "Size": "975",
+            "GasUsed": 0,
+            "GasLimit": 4712388,
+            "BlockReward": "6.000000 VNT (6.000000 + 0.000000)",
+            "ExtraData": "0x000000005c7f6d01",
+            "Tps": 0,
+            "Witnesses": null
         },
-        "size": 232323,
-        "gasUsed": 233000,
-        "gasLimit": 900000,
-        "blockReward": 2000000000000,
-        "extradata": "0x6e616e6f706f6f6c2e6f7267"
-    }]
+        {
+            "Number": 198,
+            "TimeStamp": 1551855243,
+            "TxCount": 0,
+            "Hash": "0x50aa16994e95b015f7221e89055232e7d461ea5187a4b6212c78c448413bbaa7",
+            "ParentHash": "0xd7f85729b19d6d07aabfa3c7e59924a0b86afeea78595e06eaaa1a7d0826d0cb",
+            "Producer": "0x42a875ac43f2b4e6d17f54d288071f5952bf8911",
+            "Size": "975",
+            "GasUsed": 0,
+            "GasLimit": 4712388,
+            "BlockReward": "6.000000 VNT (6.000000 + 0.000000)",
+            "ExtraData": "0x000000005c7f6d01",
+            "Tps": 0,
+            "Witnesses": null
+        }]
 }
 ```
 
@@ -286,8 +297,8 @@ GET /v1/blocks/count
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": 1000000
+    "err": "",
+    "data": 200
 }
 ```
 
@@ -304,7 +315,7 @@ GET /v1/block/:number_or_hash
 - url参数
   - number_or_hash：区块号或区块哈希
 - query参数
-  - fields：获取的字段列表。对于字段中的外键，比方说producer，需在后台做关联查询。
+  - ~~<不再支持>fields：获取的字段列表。对于字段中的外键，比方说producer，需在后台做关联查询。~~
 - body参数：无
 
 **返回**
@@ -312,22 +323,21 @@ GET /v1/block/:number_or_hash
 ```json
 {
     "ok": 1,
-    "err": null,
+    "err": "",
     "data": {
-        "number": 7047657,
-        "timestamp": 1550811455144,
-        "txCount": 2000,
-        "hash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "parentHash": "0x19b685a1b66b4bd65660dbfd274721c2dda8a66a20c8fda8d4150c9a6474569d",
-        "producer": {
-            "address": "0x22a305607F87f4a3Aab613c4f6b84b9BAa3E9Dc4",
-            "vname": "F2Pool_2"
-        },
-        "size": 232323,
-        "gasUsed": 233000,
-        "gasLimit": 900000,
-        "blockReward": 2000000000000,
-        "extradata": "0x6e616e6f706f6f6c2e6f7267"
+        "Number": 200,
+        "TimeStamp": 1551855247,
+        "TxCount": 0,
+        "Hash": "0x824be30f53497efbb1bb6baead1c61dca91d2a9696165e6293361ea7d8edce30",
+        "ParentHash": "0xc405b9af803ac258d38a5d73e3e7f2dd9afcca94d5dd10838f1043ab7f3ce8c2",
+        "Producer": "0xbf66d398226f200467cd27b14e85b25a8c232384",
+        "Size": "975",
+        "GasUsed": 0,
+        "GasLimit": 4712388,
+        "BlockReward": "6.000000 VNT (6.000000 + 0.000000)",
+        "ExtraData": "0x000000005c7f6d01",
+        "Tps": 0,
+        "Witnesses": null
     }
 }
 ```
@@ -350,7 +360,7 @@ GET /v1/txs/
   - account：账户地址，如果指定该参数，则只返回该账户下的交易
   - istoken：是否是代币交易，如果是0，则返回所有交易，是1则仅返回代币交易。
   - offset: 分页起码位置
-  - page：分布大小
+  - limit：分布大小
   - order：基于timestamp字段的排序顺序，取值为desc或asc，默认为desc
   - fields：获取的字段列表，如区块链概览页中的交易列表需要字段为"hash,from,to,value,timestamp"。对于字段中的外键，比方说producer，需在后台做关联查询。
 - body参数：无
@@ -362,76 +372,129 @@ GET /v1/txs/
     "ok": 1,
     "err": null,
     "data": [{
-        "id": 7047657,
-        "hash": "0xe36b5b71ae7e9762cd6dd3c9e263866c0f5f5886beff7120d039ab9139b483b2",
-        "blockNumber": 2323234,
-        "timestamp": 1550811455144,
-        "from": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": null,
-            "isContract": false,
-            "isToken": false,
-            "tokenType": null,
-            "tokenSymbol": null,
-            "tokenLogo": null,
-            "contractName": null,
+    "ok": 1,
+    "err": "",
+    "data": [
+        {
+            "Hash": "0x7aab84c6b210ca133a103511c93012654ae390ce8c75e96473a1054bad5a312e",
+            "TimeStamp": 1551855241,
+            "From": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 2000000,
+            "GasPrice": "500000000000",
+            "GasUsed": 43052,
+            "Nonce": 2,
+            "Index": 0,
+            "Input": "0x23b872dd000000000000000000000000122369f04f32269598789998de33e3d56e2c507a0000000000000000000000003ea7a559e44e8cabc362ca28b6211611467c76f70000000000000000000000000000000000000000000000000000000000000064",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369F04f32269598789998de33e3d56E2C507a",
+            "TokenTo": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+            "TokenAmount": "100",
+            "BlockNumber": 197
         },
-        "to": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": "VNTChain",
-            "isContract": true,
-            "isToken": true,
-            "tokenType": "erc20",
-            "tokenSymbol": "vnt",
-            "tokenLogo": "http://www.vntchain.io/vnt.png",
-            "contractName": "VNTChain"
+        {
+            "Hash": "0x7a5813c8bb9d2c452f79972193c8272557865853d80331389015d0c42f6b6382",
+            "TimeStamp": 1551855229,
+            "From": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 2000000,
+            "GasPrice": "500000000000",
+            "GasUsed": 43052,
+            "Nonce": 1,
+            "Index": 0,
+            "Input": "0x23b872dd000000000000000000000000122369f04f32269598789998de33e3d56e2c507a0000000000000000000000003ea7a559e44e8cabc362ca28b6211611467c76f70000000000000000000000000000000000000000000000000000000000000064",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369F04f32269598789998de33e3d56E2C507a",
+            "TokenTo": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+            "TokenAmount": "100",
+            "BlockNumber": 191
         },
-        "value": 0,
-        "gasLimit": 90000,
-        "gasPrice": 180000000000000,
-        "gasUsed": 21000,
-        "nonce": 2323,
-        "index": 2,
-        "input": "0x19b685a1b66b4bd6566",
-        "isToken": true,
-        "tokenTo": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "tokenAmount": 1000000
-    }, {
-        "id": 7047656,
-        "hash": "0xe36b5b71ae7e9762cd6dd3c9e263866c0f5f5886beff7120d039ab9139b483b1",
-        "blockNumber": 2323233,
-        "timestamp": 1550811455142,
-        "from": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": null,
-            "isContract": false,
-            "isToken": false,
-            "tokenType": null,
-            "tokenSymbol": null,
-            "tokenLogo": null,
-            "contractName": null,
+        {
+            "Hash": "0x4994a430a52ea7dc0e11405f0fea6dcefc95dce2608c5ceaac5fdddf90a6d0d8",
+            "TimeStamp": 1551855205,
+            "From": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 2000000,
+            "GasPrice": "500000000000",
+            "GasUsed": 43052,
+            "Nonce": 0,
+            "Index": 0,
+            "Input": "0x23b872dd000000000000000000000000122369f04f32269598789998de33e3d56e2c507a0000000000000000000000003ea7a559e44e8cabc362ca28b6211611467c76f70000000000000000000000000000000000000000000000000000000000000064",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369F04f32269598789998de33e3d56E2C507a",
+            "TokenTo": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+            "TokenAmount": "100",
+            "BlockNumber": 179
         },
-        "to": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784793",
-            "vname": null,
-            "isContract": false,
-            "isToken": false,
-            "tokenType": null,
-            "tokenSymbol": null,
-            "tokenLogo": null,
-            "contractName": null,
+        {
+            "Hash": "0x587a84dd408b04c892f591252860c19b75a073e8b6b47e796114d3f321db513d",
+            "TimeStamp": 1551855175,
+            "From": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 90000,
+            "GasPrice": "500000000000",
+            "GasUsed": 29867,
+            "Nonce": 5,
+            "Index": 0,
+            "Input": "0x095ea7b30000000000000000000000003dcf0b3787c31b2bdf62d5bc9128a79c2bb1882900000000000000000000000000000000000000000000000000000000000001f4",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "",
+            "TokenTo": "",
+            "TokenAmount": "",
+            "BlockNumber": 164
         },
-        "value": 1000000000,
-        "gasLimit": 90000,
-        "gasPrice": 180000000000000,
-        "gasUsed": 21000,
-        "nonce": 2323,
-        "index": 2,
-        "input": "0x19b685a1b66b4bd6566",
-        "isToken": false,
-        "tokenTo": null,
-        "tokenAmount": null
-    }]
+        {
+            "Hash": "0xca90fa70dcc00657da706643b3324a989f983a653a07b17e78620ac724261d8f",
+            "TimeStamp": 1551855123,
+            "From": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 4000000,
+            "GasPrice": "30000000000000",
+            "GasUsed": 36136,
+            "Nonce": 4,
+            "Index": 0,
+            "Input": "0xa9059cbb0000000000000000000000003dcf0b3787c31b2bdf62d5bc9128a79c2bb1882900000000000000000000000000000000000000000000000000000000000003e8",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "TokenTo": "0x3DcF0b3787C31B2bdF62d5bC9128A79c2bb18829",
+            "TokenAmount": "1000",
+            "BlockNumber": 138
+        },
+        {
+            "Hash": "0xd9a3ffd3c1a7343bf6bf86853ff0e8c62431476d4cebec2a7f976c5f09cf01e8",
+            "TimeStamp": 1551855053,
+            "From": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 4000000,
+            "GasPrice": "30000000000000",
+            "GasUsed": 36136,
+            "Nonce": 3,
+            "Index": 0,
+            "Input": "0xa9059cbb0000000000000000000000003dcf0b3787c31b2bdf62d5bc9128a79c2bb1882900000000000000000000000000000000000000000000000000000000000003e8",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "TokenTo": "0x3DcF0b3787C31B2bdF62d5bC9128A79c2bb18829",
+            "TokenAmount": "1000",
+            "BlockNumber": 103
+        }]
 }
 ```
 
@@ -454,8 +517,8 @@ GET /v1/txs/count
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": 1000000
+    "err": "",
+    "data": 9
 }
 ```
 
@@ -472,7 +535,7 @@ GET /v1/tx/:tx_hash
 - url参数
   - tx_hash：交易哈希
 - query参数
-  - fields：获取的字段列表。对于字段中的外键，比方说producer，需在后台做关联查询。
+  - ~~fields：获取的字段列表。对于字段中的外键，比方说producer，需在后台做关联查询。~~
 - body参数：无
 
 **返回**
@@ -480,42 +543,26 @@ GET /v1/tx/:tx_hash
 ```json
 {
     "ok": 1,
-    "err": null,
+    "err": "",
     "data": {
-        "id": 7047657,
-        "hash": "0xe36b5b71ae7e9762cd6dd3c9e263866c0f5f5886beff7120d039ab9139b483b2",
-        "blockNumber": 2323234,
-        "timestamp": 1550811455144,
-        "from": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": null,
-            "isContract": false,
-            "isToken": false,
-            "tokenType": null,
-            "tokenSymbol": null,
-            "tokenLogo": null,
-            "contractName": null,
-        },
-        "to": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": "VNTChain",
-            "isContract": true,
-            "isToken": true,
-            "tokenType": "erc20",
-            "tokenSymbol": "vnt",
-            "tokenLogo": "http://www.vntchain.io/vnt.png",
-            "contractName": "VNTChain"
-        },
-        "value": 0,
-        "gasLimit": 90000,
-        "gasPrice": 180000000000000,
-        "gasUsed": 21000,
-        "nonce": 2323,
-        "index": 2,
-        "input": "0x19b685a1b66b4bd6566",
-        "isToken": true,
-        "tokenTo": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "tokenAmount": null
+        "Hash": "0x7aab84c6b210ca133a103511c93012654ae390ce8c75e96473a1054bad5a312e",
+        "TimeStamp": 1551855241,
+        "From": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+        "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+        "Value": "0",
+        "GasLimit": 2000000,
+        "GasPrice": "500000000000",
+        "GasUsed": 43052,
+        "Nonce": 2,
+        "Index": 0,
+        "Input": "0x23b872dd000000000000000000000000122369f04f32269598789998de33e3d56e2c507a0000000000000000000000003ea7a559e44e8cabc362ca28b6211611467c76f70000000000000000000000000000000000000000000000000000000000000064",
+        "Status": 1,
+        "ContractAddr": "",
+        "IsToken": true,
+        "TokenFrom": "0x122369F04f32269598789998de33e3d56E2C507a",
+        "TokenTo": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+        "TokenAmount": "100",
+        "BlockNumber": 197
     }
 }
 ```
@@ -535,7 +582,7 @@ GET /v1/accounts
 - url参数：无
 - query参数
   - offset: 分页起码位置
-  - page：分布大小
+  - limit：分布大小
   - isContract：是否是合约账户，0则返回所有账户，1只返回合约账户
   - isToken：是否是代币合约账户，0则以isContract为准，1则只返回代币账户
   - order：基于balance字段的排序顺序，取值为desc或asc，默认为desc
@@ -547,53 +594,54 @@ GET /v1/accounts
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": [{
-        "id": 100,
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "vname": "VNTChain",
-        "balance": 1000000000,
-        "txCount": 2323,
-        "isContract": true,
-        "contractName": "VNTChain",
-        "contractOwner": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": "Kitty"
+    "err": "",
+    "data": [
+        {
+            "Address": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Vname": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Balance": "1000000000000000000000",
+            "TxCount": 8,
+            "IsContract": true,
+            "ContractName": "bitcoin",
+            "ContractOwner": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Code": "",
+            "Abi": "",
+            "Home": "",
+            "InitTx": "0x8b60e26ff66e2a63d93bc35f34268741c933f5322548152e68c63dc9876d64ba",
+            "LastTx": "0x7aab84c6b210ca133a103511c93012654ae390ce8c75e96473a1054bad5a312e",
+            "IsToken": true,
+            "TokenType": 0,
+            "TokenSymbol": "BTC",
+            "TokenLogo": "",
+            "TokenAmount": "100000000000000000",
+            "TokenDecimals": 8,
+            "TokenAcctCount": "0",
+            "FirstBlock": 61,
+            "LastBlock": 197
         },
-        "code": "#include vntlib.h...",
-        "abi": "{}",
-        "home": "http://vntchain.io",
-        "initTx": "0xe36b5b71ae7e9762cd6dd3c9e263866c0f5f5886beff7120d039ab9139b483b1",
-        "isToken": true,
-        "tokenType": "erc20",
-        "tokenSymbol": "vnt",
-        "tokenLogo": "http://www.vntchain.io/vnt.png",
-        "tokenAmount": 100000000000000000000000000000000000000000,
-        "tokenAcctCount": 2000000,
-        "firstBlock": 10,
-        "lastBlock": 1000
-    }, {
-        "id": 101,
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "vname": "VNTChain",
-        "balance": 1000000000,
-        "txCount": 2323,
-        "isContract": false,
-        "contractName": null,
-        "contractOwner": null,
-        "code": null,
-        "abi": null,
-        "home": null,
-        "initTx": null,
-        "isToken": false,
-        "tokenType": null,
-        "tokenSymbol": null,
-        "tokenLogo": null,
-        "tokenAmount": null,
-        "tokenAcctCount": null,
-        "firstBlock": 10,
-        "lastBlock": 1001
-    }]
+        {
+            "Address": "0xbf66d398226f200467cd27b14e85b25a8c232384",
+            "Vname": "0xbf66d398226f200467cd27b14e85b25a8c232384",
+            "Balance": "1000000300014933500000000000",
+            "TxCount": 1,
+            "IsContract": false,
+            "ContractName": "",
+            "ContractOwner": "",
+            "Code": "",
+            "Abi": "",
+            "Home": "",
+            "InitTx": "",
+            "LastTx": "",
+            "IsToken": false,
+            "TokenType": 0,
+            "TokenSymbol": "",
+            "TokenLogo": "",
+            "TokenAmount": "0",
+            "TokenDecimals": 0,
+            "TokenAcctCount": "0",
+            "FirstBlock": 1,
+            "LastBlock": 200
+        }]
 }
 ```
 
@@ -608,7 +656,9 @@ GET /v1/accounts/count
 **参数**
 
 - url参数：无
-- query参数：无
+- query参数：
+  - isContract：是否是合约账户，0则返回所有账户，1只返回合约账户
+  - isToken：是否是代币合约账户，0则以isContract为准，1则只返回代币账户
 - body参数：无
 
 返回
@@ -616,8 +666,8 @@ GET /v1/accounts/count
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": 1000000
+    "err": "",
+    "data": 6
 }
 ```
 
@@ -642,31 +692,29 @@ GET /v1/accounts/:address
 ```json
 {
     "ok": 1,
-    "err": null,
+    "err": "",
     "data": {
-        "id": 100,
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "vname": "VNTChain",
-        "balance": 1000000000,
-        "txCount": 2323,
-        "isContract": true,
-        "contractName": "VNTChain",
-        "contractOwner": {
-            "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-            "vname": "Kitty"
-        },
-        "code": "0x2230239090202323490o2342349002340834284",
-        "abi": "{}",
-        "home": "http://vntchain.io",
-        "initTx": "0xe36b5b71ae7e9762cd6dd3c9e263866c0f5f5886beff7120d039ab9139b483b1",
-        "isToken": true,
-        "tokenType": "erc20",
-        "tokenSymbol": "vnt",
-        "tokenLogo": "http://www.vntchain.io/vnt.png",
-        "tokenAmount": 100000000000000000000000000000000000000000,
-        "tokenAcctCount": 2000000,
-        "firstBlock": 10,
-        "lastBlock": 1000
+        "Address": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+        "Vname": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+        "Balance": "1000000000000000000000",
+        "TxCount": 8,
+        "IsContract": true,
+        "ContractName": "bitcoin",
+        "ContractOwner": "0x122369f04f32269598789998de33e3d56e2c507a",
+        "Code": "",
+        "Abi": "",
+        "Home": "",
+        "InitTx": "0x8b60e26ff66e2a63d93bc35f34268741c933f5322548152e68c63dc9876d64ba",
+        "LastTx": "0x7aab84c6b210ca133a103511c93012654ae390ce8c75e96473a1054bad5a312e",
+        "IsToken": true,
+        "TokenType": 0,
+        "TokenSymbol": "BTC",
+        "TokenLogo": "",
+        "TokenAmount": "100000000000000000",
+        "TokenDecimals": 8,
+        "TokenAcctCount": "0",
+        "FirstBlock": 61,
+        "LastBlock": 197
     }
 }
 ```
@@ -677,7 +725,7 @@ GET /v1/accounts/:address
 
 **接口**
 
-GET /v1/accounts/:address/tokens
+GET /v1/account/:address/tokens
 
 **参数**
 
@@ -689,6 +737,7 @@ GET /v1/accounts/:address/tokens
 **返回**
 
 ```json
+//设计的结构
 {
     "ok": 1,
     "err": null,
@@ -718,6 +767,21 @@ GET /v1/accounts/:address/tokens
         "balance": 2000000000000
     }]
 }
+
+
+//目前实现的结构
+{
+    "ok": 1,
+    "err": "",
+    "data": [
+        {
+            "Id": 1,
+            "Account": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Token": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Balance": "99999999999997700"
+        }
+    ]
+}
 ```
 
 ------
@@ -736,7 +800,7 @@ GET /v1/token/:address/holders
   - "address": 代币的合约地址
 - query参数
   - offset: 分页起码位置
-  - page：分布大小
+  - limit：分布大小
   - order：基于balance字段的排序顺序，取值为desc或asc，默认为desc
 - body参数：无
 
@@ -745,14 +809,27 @@ GET /v1/token/:address/holders
 ```json
 {
     "ok": 1,
-    "err": null,
-    "data": [{
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "balance": 2000000000000
-    }, {
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784794",
-        "balance": 2000000000000
-    }]
+    "err": "",
+    "data": [
+        {
+            "Id": 1,
+            "Account": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Token": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Balance": "99999999999997700"
+        },
+        {
+            "Id": 2,
+            "Account": "0x3DcF0b3787C31B2bdF62d5bC9128A79c2bb18829",
+            "Token": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Balance": "2000"
+        },
+        {
+            "Id": 3,
+            "Account": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+            "Token": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Balance": "300"
+        }
+    ]
 }
 ```
 
@@ -774,7 +851,7 @@ GET /v1/nodes/
   - "address": 代币的合约地址
 - query参数
   - offset: 分页起码位置
-  - page：分布大小
+  - limit：分布大小
   - order：基于votes字段的排序顺序，取值为desc或asc，默认为desc
 - body参数：无
 
@@ -808,6 +885,9 @@ GET /v1/nodes/
 
 ------
 
+
+
+## 三、模块设计
 
 ![设计图](https://github.com/vntchain/vnt-explorer/blob/master/doc/design.png)
 
@@ -868,19 +948,18 @@ GET /v1/nodes/
 - Block.Insert(block) 插入区块数据
 - Block.List()获取区块列表，需支持分页，支持动态的字段，支持外键关联查询，支持以number字段进行排序
 - Block.Count() 获取区块总数
-- Block.Get(hash_or_number) 获取区块详情，支持动态字段，支持外键关联查询
+- Block.Get(hash_or_number) 获取区块详情，~~支持动态字段~~，支持外键关联查询
 
 ##### 交易相关
 
 - Transaction.Insert(tx)插入交易数据
-- Transaction.List(block, account, istoken) 获取交易列表，支持分布，支持通过区块、账户、是否是token等字段的过滤，支持动态字段，支持外键关联查询
+- Transaction.List(block, account, istoken) 获取交易列表，支持分页，支持通过区块、账户、是否是token等字段的过滤，支持动态字段，~~支持外键关联查询~~
 - Transaction.Count() 交易总数
 - Transaction.Get(txHash) 获取交易详情，支持动态字段，支持外键关联查询
 
 ##### 账户相关
 
 - Account.Insert(account) 插入账户
-
 - Account.List()获取账户列表，支持分页，支持通过istoken，isContract等字段进行过滤，支持通过balance字段进行排序，支持动态字段获取
 - Account.Get(address) 获取账户详情，支持动态字段，支持外键关联查询
 - Account.Count() 获取账户总数
