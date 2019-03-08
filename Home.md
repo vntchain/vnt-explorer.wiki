@@ -182,7 +182,7 @@ GET /v1/stats
 **参数**
 
 - url参数
-  - "number": 网络number
+  - ~~"number": 网络number~~ 无
 - query参数：无
 - body参数：无
 
@@ -884,6 +884,133 @@ GET /v1/nodes/
 ```
 
 ------
+
+
+
+### 7. 统一搜索接口
+
+#### 通过关键字搜索区块、交易或账户
+
+**接口**
+
+GET /v1/search/:keyword
+
+**参数**
+
+- url参数：
+  - "Keyword": 关键字，可以是区块号，区块hash，交易hash或账户地址
+- query参数
+  - 无
+- body参数：无
+
+**返回**
+
+搜索到交易：
+
+```json
+{
+    "ok": 1,
+    "err": "",
+    "data": {
+        "Block": null,
+        "Tx": {
+            "Hash": "0x7aab84c6b210ca133a103511c93012654ae390ce8c75e96473a1054bad5a312e",
+            "TimeStamp": 1551855241,
+            "From": "0x3dcf0b3787c31b2bdf62d5bc9128a79c2bb18829",
+            "To": "0x1b620636c39e68cb700add12a7e53302a3b3f485",
+            "Value": "0",
+            "GasLimit": 2000000,
+            "GasPrice": "500000000000",
+            "GasUsed": 43052,
+            "Nonce": 2,
+            "Index": 0,
+            "Input": "0x23b872dd000000000000000000000000122369f04f32269598789998de33e3d56e2c507a0000000000000000000000003ea7a559e44e8cabc362ca28b6211611467c76f70000000000000000000000000000000000000000000000000000000000000064",
+            "Status": 1,
+            "ContractAddr": "",
+            "IsToken": true,
+            "TokenFrom": "0x122369F04f32269598789998de33e3d56E2C507a",
+            "TokenTo": "0x3eA7a559E44e8cABC362ca28b6211611467c76f7",
+            "TokenAmount": "100",
+            "BlockNumber": 197
+        },
+        "Account": null
+    }
+}
+```
+
+
+
+搜索到区块：
+
+```json
+{
+    "ok": 1,
+    "err": "",
+    "data": {
+        "Block": {
+            "Number": 197,
+            "TimeStamp": 1551855241,
+            "TxCount": 1,
+            "Hash": "0xd7f85729b19d6d07aabfa3c7e59924a0b86afeea78595e06eaaa1a7d0826d0cb",
+            "ParentHash": "0x81bfb1b9d7e93417b4ea733d5d02880e8d2935bf85c56a129348a09c43a5cd59",
+            "Producer": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Size": "1184",
+            "GasUsed": 43052,
+            "GasLimit": 4712388,
+            "BlockReward": "6.021526 VNT (6.000000 + 0.021526)",
+            "ExtraData": "0x000000005c7f6d01",
+            "Tps": 0.5,
+            "Witnesses": null
+        },
+        "Tx": null,
+        "Account": null
+    }
+}
+```
+
+
+
+搜索到账号
+
+```json
+{
+    "ok": 1,
+    "err": "",
+    "data": {
+        "Block": null,
+        "Tx": null,
+        "Account": {
+            "Address": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Vname": "0x122369f04f32269598789998de33e3d56e2c507a",
+            "Balance": "1000000997838432500000000000",
+            "TxCount": 7,
+            "IsContract": false,
+            "ContractName": "",
+            "ContractOwner": "",
+            "Code": "",
+            "Abi": "",
+            "Home": "",
+            "InitTx": "",
+            "LastTx": "0x587a84dd408b04c892f591252860c19b75a073e8b6b47e796114d3f321db513d",
+            "IsToken": false,
+            "TokenType": 0,
+            "TokenSymbol": "",
+            "TokenLogo": "",
+            "TokenAmount": "0",
+            "TokenDecimals": 0,
+            "TokenAcctCount": "0",
+            "FirstBlock": 1,
+            "LastBlock": 2000
+        }
+    }
+}
+```
+
+
+
+------
+
+
 
 
 
