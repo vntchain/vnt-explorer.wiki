@@ -31,15 +31,15 @@
 | gasLimit    | 燃料限制 | 整形   |                                          |
 | blockReward | 区块奖励 | 整形   | 该字段需要从交易中恢复出来存下来,单位wei |
 | extraData   | 额外数据 | 字符串 |                                          |
-
+| tps         | tps     |浮点型  |                                         |
+| witnesses   |见证人列表|列表    |外键nodes.address                         |
 ------
 
 ### 交易表transactions
 
 | 字段名      | 说明           | 类型   | 特性                                     |
 | ----------- | -------------- | ------ | ---------------------------------------- |
-| id          | 主键           | 整形   | 主键                                     |
-| hash        | 哈希值         | 字符串 | 建索引                                   |
+| hash        | 哈希值         | 字符串 | 主键                                      |
 | blockNumber | 区块号         | 整形   | 外键blocks.number                        |
 | timestamp   | 时间戳         | 时间   | 实际上是blocks.timestamp                 |
 | from        | 发送发         | 字符串 | 外键accounts.hash                        |
@@ -51,7 +51,10 @@
 | nonce       | nonce值        | 整形   |                                          |
 | index       | 交易序号       | 整形   |                                          |
 | input       | 输入           | 字符串 | 合约调用的input，可以用来解析出代币合约  |
+| status      | 交易状态       | 整形   | 成功（1）还是失败（0）                      |
+| ContractAddr| 创建的合约地址  | 字符串 |                                          |
 | isToken     | 是否是代币交易 | bool   | 需要根据to字段来判断                     |
+| tokenFrom   | 代币发送者     | 字符串 | 建索引，通过input字段解析出来                |
 | tokenTo     | 代币接收者     | 字符串 | 外键accounts.hash，通过input字段解析出来 |
 | tokenAmount | 代币转账额     | 整形   | 通过input字段解析出来                    |
 
@@ -61,8 +64,7 @@
 
 | 字段名         | 说明                                         | 类型   | 特性                  |
 | -------------- | -------------------------------------------- | ------ | --------------------- |
-| id             | 主键                                         | 整形   | 主键                  |
-| address        | 地址hash                                     | 字符串 | 建索引                |
+| address        | 地址hash                                     | 字符串 | 主键                |
 | vname          | 地址别称，通过域名系统注册的名称             | 字符串 | 建索引                |
 | balance        | 余额，需要从交易中恢复，单位为wei            | 整形   |                       |
 | txCount        | 交易数量，包括普通交易与代币交易，需实时更新 | 整形   |                       |
@@ -73,14 +75,17 @@
 | abi            | abi json代码                                 | 字符串 |                       |
 | home           | 合约官网                                     | 字符串 |                       |
 | initTx         | 合约创建交易hash                             | 字符串 | 外键transactions.hash |
+| lastTx         | 合约最近调用交易hash                          | 字符串 |                        |
 | isToken        | 是否是代币合约                               | bool   |                       |
 | tokenType      | 代币种类：erc20, erc21, erc720, erc721等等   | bool   |                       |
 | tokenSymbol    | 代币符号                                     | 字符串 |                       |
 | tokenLogo      | 代币logo图片地址                             | 字符串 |                       |
 | tokenAmount    | 代币总量                                     | 整型   |                       |
+| tokenDecimals  |                                            | 整型   |                       |
 | tokenAcctCount | 持有者数量                                   | 整形   |                       |
 | firstBlock     | 最先出现的区块                               | 整形   |                       |
 | lastBlock      | 最后出现的区块                               | 整形   |                       |
+| percent        | vnt占比                                    | 浮点型  |                       |
 
 ------
 
@@ -92,6 +97,7 @@
 | address      | 账户地址hash                           | 字符串 | 外键accounts.address |
 | tokenAddress | 代币地址                               | 字符串 | 外键accounts.address |
 | balance      | 余额，需要从代币交易中恢复，并实时更新 | 整形   |                      |
+| percent      | 余额占比                               | 字符串  |                    |
 
 ------
 
@@ -107,6 +113,11 @@
 | ip      | 节点ip地址   | 字符串 |                      |
 | status  | 节点状态     | 整形   |                      |
 | votes   | 票数         | 整形   |                      |
+| TotalBounty     | 节点获得总奖励  | 整形  |                      |
+| ExtractedBounty | 节点已提取的奖励| 整形  |                      |
+| LastExtractTime | 上次提取时间   | 整形   |                      |
+| Longitude       | 节点所在经度   | 浮点型 |                      |
+| Latitude        | 节点所在维度   | 浮点型 |                      |
 
 ------
 
@@ -122,6 +133,14 @@
 | rpc       | rpc链接  | 字符串 |      |
 | ws        | ws链接   | 字符串 |      |
 
+------
+
+### 水龙头数据表hydrant
+
+| 字段名           | 说明                          | 类型   | 特性                 |
+| ----------------| ----------------------------- | ------| --------------------|
+| address         | 节点地址hash                   | 字符串 | 主键                 |
+| timestamp       | 记录上次通过水龙头发放代币的时间戳 | 字符串 |                      |
 
 
 ## 二、接口设计
@@ -474,7 +493,10 @@ GET /v1/txs/count
 **参数**
 
 - url参数：无
-- query参数：无
+- query参数
+  - block：区块号或hash，如果指定该参数，则只返回该区块下的交易
+  - account：账户地址，如果指定该参数，则只返回该账户下的交易
+  - istoken：是否是代币交易，如果是0，则返回所有交易，是1则仅返回代币交易。
 - body参数：无
 
 返回
@@ -692,8 +714,7 @@ GET /v1/accounts/:address
 
 - url参数
   - Address：账户地址
-- query参数
-  - fields：fields：获取的字段列表，对于字段中的外键，比方说contractOwner，需在后台做关联查询。
+- query参数：无
 - body参数：无
 
 **返回**
@@ -730,7 +751,7 @@ GET /v1/accounts/:address
 
 ------
 
-#### 获取账户代表余额
+#### 获取账户代币余额
 
 **接口**
 
@@ -856,8 +877,7 @@ GET /v1/nodes/
 
 **参数**
 
-- url参数：
-  - "address": 代币的合约地址
+- url参数：无
 - query参数
   - offset: 分页起码位置
   - limit：分布大小
@@ -868,33 +888,116 @@ GET /v1/nodes/
 
 ```json
 {
-    "ok": 1,
-    "err": null,
-    "data": [{
-        "id": 10,
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784793",
-        "vname": "HangZhouYunPhant1",
-        "home": "https://vntchain.io",
-        "logo": "https://vntchain.io/vnt.png",
-        "ip": "172.148.11.2",
-        "status": "1",
-        "votes": "1000"
-    }, {
-        "id": 11,
-        "address": "0x75771dedde9707fbb78d9f0dbdc8a4d4e7784792",
-        "vname": "HangZhouYunPhant2",
-        "home": "https://vntchain.io",
-        "logo": "https://vntchain.io/vnt.png",
-        "ip": "172.148.11.3",
-        "status": "0",
-        "votes": "1000"
+  "ok": 1,
+  "err": "",
+  "data": [
+    {
+      "Address": "0x42a875Ac43f2b4e6D17f54D288071f5952bF8911",
+      "Vname": "greatvnt2",
+      "Home": "www.greatvnt2.com",
+      "Logo": "",
+      "Ip": "127.0.0.1",
+      "Status": 1,
+      "Votes": "17",
+      "VotesFloat": 0,
+      "VotesPercent": 44.736843,
+      "TotalBounty": "697246784688995215306468",
+      "ExtractedBounty": "0",
+      "LastExtractTime": "0",
+      "Longitude": 0,
+      "Latitude": 0,
+      "Block": null
+    },
+    {
+      "Address": "0x3DcF0b3787C31B2bdF62d5bC9128A79c2bb18829",
+      "Vname": "greatvnt1",
+      "Home": "www.greatvnt1.com",
+      "Logo": "",
+      "Ip": "127.0.0.1",
+      "Status": 1,
+      "Votes": "11",
+      "VotesFloat": 0,
+      "VotesPercent": 28.947369,
+      "TotalBounty": "451159684210526315771328",
+      "ExtractedBounty": "0",
+      "LastExtractTime": "0",
+      "Longitude": 0,
+      "Latitude": 0,
+      "Block": null
     }]
 }
 ```
 
 ------
 
+#### 获取超级节点数目
 
+**接口**
+
+GET /v1/nodes/count
+
+**参数**
+
+- url参数：无
+- query参数：无
+- body参数：无
+
+**返回**
+
+```json
+{
+  "ok": 1,
+  "err": "",
+  "data": {
+    "Super": 4,       
+    "Candi": 1,       
+    "Total": 5
+  }
+}
+```
+
+------
+
+#### 获取超级节点详情
+
+**接口**
+
+GET /v1/node/:address
+
+**参数**
+
+- url参数
+  - Address：账户地址
+- query参数：无
+- body参数：无
+
+**返回**
+
+```json
+{
+  "ok": 1,
+  "err": "",
+  "data": {
+    "Address": "0x42a875Ac43f2b4e6D17f54D288071f5952bF8911",
+    "Vname": "greatvnt2",
+    "Home": "www.greatvnt2.com",
+    "Logo": "",
+    "Ip": "127.0.0.1",
+    "Status": 1,
+    "Votes": "17",
+    "VotesFloat": 0,
+    "VotesPercent": 44.736843,
+    "TotalBounty": "695636258373205741622268",
+    "ExtractedBounty": "0",
+    "LastExtractTime": "0",
+    "Longitude": 0,
+    "Latitude": 0,
+    "Block": null
+  }
+}
+```
+
+------
 
 ### 7. 统一搜索接口
 
@@ -1019,7 +1122,40 @@ GET /v1/search/:keyword
 
 ------
 
+### 8. 开发者水龙头接口
 
+#### 向平台请求向指定账户发送vnt用以测试
+**接口**
+
+POST /v1/hydrant
+
+**参数**
+
+- url参数：无
+- query参数: 无
+- body参数：
+
+```json
+{
+ "address": "0x..." 
+}
+```
+
+**返回**
+```json
+{
+    "ok": 1,
+    "err": "",
+    "data": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "Result": "0xebef711dbb92a2b635b4ccc93d5e28dad5d9f31a9c99d0c7f2055e9df2f8c290", 
+        "Error": null
+    }
+}
+```
+
+------
 
 
 
